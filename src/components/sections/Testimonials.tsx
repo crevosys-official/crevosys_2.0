@@ -3,6 +3,8 @@ import { ArrowUp, Star } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import Image from "next/image";
+import AvatarWithFallback from "@/components/ui/AvatarWithFallback";
+import { DEFAULT_FEEDBACK } from "@/data/defaultFeedback";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,94 +28,6 @@ interface Feedback {
   date?: string;
   rating?: number;
 }
-
-const DEFAULT_FEEDBACK: Feedback[] = [
-  {
-    feedback:
-      "Working with this team was a fantastic experience! They delivered our project ahead of schedule and exceeded our expectations.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-    sender_name: "John Doe",
-    sender_country: "USA",
-    date: "Oct 24, 2024",
-    rating: 5,
-  },
-  {
-    feedback:
-      "Their attention to detail and creative approach truly set them apart. Highly recommended for any design needs.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Robert Johnson",
-    sender_country: "Canada",
-    date: "Oct 19, 2024",
-    rating: 5,
-  },
-  {
-    feedback:
-      "Excellent communication and top-notch technical skills. I would definitely work with them again in the future.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Jane Smith",
-    sender_country: "UK",
-    date: "Oct 11, 2024",
-    rating: 5,
-  },
-  {
-    feedback:
-      "They turned our vision into reality with professionalism and creativity. The results speak for themselves!",
-    sender_profile:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Emily Davis",
-    sender_country: "Australia",
-    date: "Oct 04, 2024",
-    rating: 5,
-  },
-];
-
-const people = [
-  {
-    id: 1,
-    name: "John Doe",
-    designation: "Software Engineer",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 2,
-    name: "Robert Johnson",
-    designation: "Product Manager",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 3,
-    name: "Jane Smith",
-    designation: "Data Scientist",
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 4,
-    name: "Emily Davis",
-    designation: "UX Designer",
-    image:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 5,
-    name: "Tyler Durden",
-    designation: "Soap Developer",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
-  },
-  {
-    id: 6,
-    name: "Dora",
-    designation: "The Explorer",
-    image:
-      "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3534&q=80",
-  },
-];
 
 // Rating component - small, clean, and elegant
 const StarRating: React.FC<{ rating?: number }> = ({ rating = 5 }) => (
@@ -142,14 +56,9 @@ const FeedbackCard: React.FC<{
     <div className="flex flex-col">
       {/* Top: Date above the small stars */}
       <div className="flex flex-col gap-1.5 mb-4">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-zinc-400 tracking-wide">
-            {review.date || "Oct 2024"}
-          </span>
-          <span className="text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Verified
-          </span>
-        </div>
+        <span className="text-xs font-medium text-zinc-400 tracking-wide">
+          {review.date || "Oct 2024"}
+        </span>
         <StarRating rating={review.rating || 5} />
       </div>
 
@@ -162,14 +71,16 @@ const FeedbackCard: React.FC<{
     <div>
       <hr className="border-white/10 my-4" />
       <div className="flex items-center gap-3">
-        <Image
-          className="w-10 h-10 object-cover rounded-full ring-2 ring-white/10"
-          src={review.sender_profile}
-          alt={review.sender_name}
-          height={40}
-          width={40}
-          loading="lazy"
-        />
+        <div className="w-10 h-10 shrink-0 rounded-full overflow-hidden ring-2 ring-white/10">
+          <AvatarWithFallback
+            className="w-10 h-10 object-cover rounded-full"
+            src={review.sender_profile}
+            alt={review.sender_name}
+            height={40}
+            width={40}
+            loading="lazy"
+          />
+        </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold text-white truncate">
             {review.sender_name}
@@ -335,7 +246,14 @@ const Testimonials: React.FC<TestimonialsProps> = ({
 
           {/* Animated avatars */}
           <div className="testimonial-avatars flex flex-row items-center justify-center pb-10 w-full">
-            <AnimatedTooltip items={people} />
+            <AnimatedTooltip
+              items={feedback.map((f, i) => ({
+                id: i + 1,
+                name: f.sender_name,
+                designation: f.sender_country,
+                image: f.sender_profile,
+              }))}
+            />
           </div>
         </div>
 

@@ -30,7 +30,7 @@ const FeedbackSchema = new Schema<IFeedback>(
     },
     sender_profile: {
       type: String,
-      required: [true, "Client profile avatar is required"],
+      default: "", // empty shows initials
       trim: true,
     },
     sender_country: {
