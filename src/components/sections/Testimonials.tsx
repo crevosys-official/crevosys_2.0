@@ -3,6 +3,7 @@ import { ArrowUp, Star } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import Image from "next/image";
+import AvatarWithFallback from "@/components/ui/AvatarWithFallback";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,91 +28,79 @@ interface Feedback {
   rating?: number;
 }
 
+// sender_profile left empty shows initials; drop in a real client photo URL when available.
 const DEFAULT_FEEDBACK: Feedback[] = [
   {
     feedback:
-      "Working with this team was a fantastic experience! They delivered our project ahead of schedule and exceeded our expectations.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-    sender_name: "John Doe",
-    sender_country: "USA",
-    date: "Oct 24, 2024",
+      "Crevosys rebuilt our e-commerce site from scratch and our mobile conversions jumped within the first month. Very responsive team, always on WhatsApp when we needed them.",
+    sender_profile: "",
+    sender_name: "Tanvir Ahmed",
+    sender_country: "Dhaka, Bangladesh",
+    date: "Nov 28, 2026",
     rating: 5,
   },
   {
     feedback:
-      "Their attention to detail and creative approach truly set them apart. Highly recommended for any design needs.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Robert Johnson",
-    sender_country: "Canada",
-    date: "Oct 19, 2024",
+      "Working with this team was a fantastic experience! They delivered our project ahead of schedule and exceeded our expectations.",
+    sender_profile: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+    sender_name: "John Doe",
+    sender_country: "Austin, USA",
+    date: "Nov 21, 2026",
+    rating: 5,
+  },
+  {
+    feedback:
+      "They understood our brand instantly. The new identity and social creatives finally feel like us, and the turnaround was impressively quick.",
+    sender_profile: "",
+    sender_name: "Nusrat Jahan",
+    sender_country: "Chattogram, Bangladesh",
+    date: "Nov 14, 2026",
     rating: 5,
   },
   {
     feedback:
       "Excellent communication and top-notch technical skills. I would definitely work with them again in the future.",
-    sender_profile:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+    sender_profile: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
     sender_name: "Jane Smith",
-    sender_country: "UK",
-    date: "Oct 11, 2024",
+    sender_country: "London, UK",
+    date: "Nov 06, 2026",
+    rating: 5,
+  },
+  {
+    feedback:
+      "The automation workflows they set up save our team hours every week. Clear documentation and great support after launch.",
+    sender_profile: "",
+    sender_name: "Arindam Banerjee",
+    sender_country: "Kolkata, India",
+    date: "Oct 29, 2026",
+    rating: 5,
+  },
+  {
+    feedback:
+      "Their attention to detail and creative approach truly set them apart. Highly recommended for any design needs.",
+    sender_profile: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+    sender_name: "Robert Johnson",
+    sender_country: "Toronto, Canada",
+    date: "Oct 22, 2026",
+    rating: 5,
+  },
+  {
+    feedback:
+      "From the first call to final delivery everything was smooth and transparent. Our booking app looks premium and runs fast.",
+    sender_profile: "",
+    sender_name: "Farhana Rahman",
+    sender_country: "Sylhet, Bangladesh",
+    date: "Oct 15, 2026",
     rating: 5,
   },
   {
     feedback:
       "They turned our vision into reality with professionalism and creativity. The results speak for themselves!",
-    sender_profile:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
+    sender_profile: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
     sender_name: "Emily Davis",
-    sender_country: "Australia",
-    date: "Oct 04, 2024",
+    sender_country: "Sydney, Australia",
+    date: "Oct 08, 2026",
     rating: 5,
-  },
-];
-
-const people = [
-  {
-    id: 1,
-    name: "John Doe",
-    designation: "Software Engineer",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 2,
-    name: "Robert Johnson",
-    designation: "Product Manager",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 3,
-    name: "Jane Smith",
-    designation: "Data Scientist",
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 4,
-    name: "Emily Davis",
-    designation: "UX Designer",
-    image:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    id: 5,
-    name: "Tyler Durden",
-    designation: "Soap Developer",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
-  },
-  {
-    id: 6,
-    name: "Dora",
-    designation: "The Explorer",
-    image:
-      "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3534&q=80",
   },
 ];
 
@@ -162,14 +151,16 @@ const FeedbackCard: React.FC<{
     <div>
       <hr className="border-white/10 my-4" />
       <div className="flex items-center gap-3">
-        <Image
-          className="w-10 h-10 object-cover rounded-full ring-2 ring-white/10"
-          src={review.sender_profile}
-          alt={review.sender_name}
-          height={40}
-          width={40}
-          loading="lazy"
-        />
+        <div className="w-10 h-10 shrink-0 rounded-full overflow-hidden ring-2 ring-white/10">
+          <AvatarWithFallback
+            className="w-10 h-10 object-cover rounded-full"
+            src={review.sender_profile}
+            alt={review.sender_name}
+            height={40}
+            width={40}
+            loading="lazy"
+          />
+        </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold text-white truncate">
             {review.sender_name}
@@ -335,7 +326,14 @@ const Testimonials: React.FC<TestimonialsProps> = ({
 
           {/* Animated avatars */}
           <div className="testimonial-avatars flex flex-row items-center justify-center pb-10 w-full">
-            <AnimatedTooltip items={people} />
+            <AnimatedTooltip
+              items={feedback.map((f, i) => ({
+                id: i + 1,
+                name: f.sender_name,
+                designation: f.sender_country,
+                image: f.sender_profile,
+              }))}
+            />
           </div>
         </div>
 

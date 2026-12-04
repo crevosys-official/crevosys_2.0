@@ -8,7 +8,7 @@ import {
   useMotionValue,
   useSpring,
 } from "framer-motion";
-import Image from "next/image";
+import AvatarWithFallback from "@/components/ui/AvatarWithFallback";
 
 export const AnimatedTooltip = ({
   items,
@@ -76,16 +76,18 @@ export const AnimatedTooltip = ({
               </motion.div>
             )}
           </AnimatePresence>
-          <Image
+          <div
             onMouseMove={handleMouseMove}
-            height={100}
-            width={100}
-            src={item.image}
-            alt={item.name}
-            className="relative !m-0 h-14 w-14 rounded-full border-2 border-white object-cover object-top !p-0 transition duration-500 group-hover:z-30 group-hover:scale-105"
-            style={{ objectFit: "cover", objectPosition: "top" }}
-            loading="lazy"
-          />
+            className="relative h-14 w-14 overflow-hidden rounded-full border-2 border-white transition duration-500 group-hover:z-30 group-hover:scale-105">
+            <AvatarWithFallback
+              height={100}
+              width={100}
+              src={item.image}
+              alt={item.name}
+              className="h-full w-full object-cover object-top"
+              loading="lazy"
+            />
+          </div>
         </div>
       ))}
     </>
