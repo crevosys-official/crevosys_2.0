@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AnimatedTooltip } from "@/components/ui/animated-tooltip";
 import Image from "next/image";
 import AvatarWithFallback from "@/components/ui/AvatarWithFallback";
+import { DEFAULT_FEEDBACK } from "@/data/defaultFeedback";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,82 +28,6 @@ interface Feedback {
   date?: string;
   rating?: number;
 }
-
-// sender_profile left empty shows initials; drop in a real client photo URL when available.
-const DEFAULT_FEEDBACK: Feedback[] = [
-  {
-    feedback:
-      "Crevosys rebuilt our e-commerce site from scratch and our mobile conversions jumped within the first month. Very responsive team, always on WhatsApp when we needed them.",
-    sender_profile: "",
-    sender_name: "Tanvir Ahmed",
-    sender_country: "Dhaka, Bangladesh",
-    date: "Nov 28, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "Working with this team was a fantastic experience! They delivered our project ahead of schedule and exceeded our expectations.",
-    sender_profile: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
-    sender_name: "John Doe",
-    sender_country: "Austin, USA",
-    date: "Nov 21, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "They understood our brand instantly. The new identity and social creatives finally feel like us, and the turnaround was impressively quick.",
-    sender_profile: "",
-    sender_name: "Nusrat Jahan",
-    sender_country: "Chattogram, Bangladesh",
-    date: "Nov 14, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "Excellent communication and top-notch technical skills. I would definitely work with them again in the future.",
-    sender_profile: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Jane Smith",
-    sender_country: "London, UK",
-    date: "Nov 06, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "The automation workflows they set up save our team hours every week. Clear documentation and great support after launch.",
-    sender_profile: "",
-    sender_name: "Arindam Banerjee",
-    sender_country: "Kolkata, India",
-    date: "Oct 29, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "Their attention to detail and creative approach truly set them apart. Highly recommended for any design needs.",
-    sender_profile: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Robert Johnson",
-    sender_country: "Toronto, Canada",
-    date: "Oct 22, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "From the first call to final delivery everything was smooth and transparent. Our booking app looks premium and runs fast.",
-    sender_profile: "",
-    sender_name: "Farhana Rahman",
-    sender_country: "Sylhet, Bangladesh",
-    date: "Oct 15, 2026",
-    rating: 5,
-  },
-  {
-    feedback:
-      "They turned our vision into reality with professionalism and creativity. The results speak for themselves!",
-    sender_profile: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=800&q=80",
-    sender_name: "Emily Davis",
-    sender_country: "Sydney, Australia",
-    date: "Oct 08, 2026",
-    rating: 5,
-  },
-];
 
 // Rating component - small, clean, and elegant
 const StarRating: React.FC<{ rating?: number }> = ({ rating = 5 }) => (
@@ -131,14 +56,9 @@ const FeedbackCard: React.FC<{
     <div className="flex flex-col">
       {/* Top: Date above the small stars */}
       <div className="flex flex-col gap-1.5 mb-4">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-zinc-400 tracking-wide">
-            {review.date || "Oct 2024"}
-          </span>
-          <span className="text-[10px] font-medium tracking-wider uppercase px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            Verified
-          </span>
-        </div>
+        <span className="text-xs font-medium text-zinc-400 tracking-wide">
+          {review.date || "Oct 2024"}
+        </span>
         <StarRating rating={review.rating || 5} />
       </div>
 
